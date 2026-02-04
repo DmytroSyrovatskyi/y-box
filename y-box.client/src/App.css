@@ -1,0 +1,61 @@
+﻿/* --- GLOBAL VARIABLES --- */
+:root {
+  --primary-color: #3b82f6; /* Main Blue */
+  --bg-color: #f8f9fa;      /* Light Gray Background */
+  --text-color: #333;       /* Main Text Color */
+  --max-width: 1400px;      /* Global Max Width */
+}
+
+/* --- GLOBAL RESET --- */
+/* This rule fixes 90% of layout issues on mobile */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-color);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased; /* Font smoothing */
+  overflow-x: hidden; /* Prevent horizontal scrollbar on body */
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- GLOBAL IMAGE STYLES --- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- LINKS --- */
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.2s ease;
+}
+
+/* --- UTILITY CLASSES --- */
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}

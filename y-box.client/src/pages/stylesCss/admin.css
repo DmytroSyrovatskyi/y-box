@@ -1,0 +1,483 @@
+/* =========================================
+   GLOBAL VARIABLES & THEME
+   ========================================= */
+:root {
+  /* Sidebar Colors */
+  --admin-sidebar-bg: #1e1e2d;    /* Dark Navy */
+  --admin-sidebar-text: #a2a3b7;  /* Light Gray Text */
+  --admin-sidebar-active: #ffffff; /* Active Text White */
+  
+  /* Main Background */
+  --admin-bg: #eef0f8;            /* Light Blue/Gray */
+  
+  /* Brand & Action Colors */
+  --admin-primary: #009ef7;       /* Bright Blue */
+  --admin-danger: #f1416c;        /* Red */
+  --admin-success: #50cd89;       /* Green */
+  --admin-warning: #ffc700;       /* Yellow/Orange */
+  
+  /* General Text & Borders */
+  --text-dark: #181c32;           /* Main Heading Color */
+  --text-gray: #5e6278;           /* Subtext Color */
+  --border-color: #e4e6ef;        /* Border Color */
+}
+
+/* =========================================
+   MAIN LAYOUT STRUCTURE
+   ========================================= */
+.admin-container {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--admin-bg);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* =========================================
+   SIDEBAR STYLING
+   ========================================= */
+.admin-sidebar {
+  width: 260px;
+  background-color: var(--admin-sidebar-bg);
+  color: var(--admin-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+  z-index: 10;
+}
+
+.admin-logo {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  padding-left: 25px;
+  font-size: 22px;
+  font-weight: 800;
+  color: #fff;
+  background-color: #151521; /* Slightly darker header */
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+/* Navigation Links */
+.admin-nav {
+  padding: 20px 0;
+  flex: 1; /* Pushes footer to bottom */
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.admin-nav li a {
+  display: flex;
+  align-items: center;
+  padding: 14px 25px;
+  color: var(--admin-sidebar-text);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent; /* Accent bar placeholder */
+}
+
+.admin-nav li a:hover {
+  color: #fff;
+  background-color: rgba(255,255,255,0.05);
+}
+
+.admin-nav li a.active {
+  color: #fff;
+  background-color: rgba(255,255,255,0.1);
+  border-left-color: var(--admin-primary); /* Blue accent bar */
+}
+
+/* --- Sidebar Footer (Back to Shop) --- */
+.admin-footer {
+  margin-top: auto; /* Force to bottom */
+  padding: 20px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  background-color: #151521;
+}
+
+.btn-back-shop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 0;
+  background-color: rgba(255, 255, 255, 0.05);
+  color: #a2a3b7;
+  text-decoration: none;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: all 0.3s ease;
+  font-weight: 600;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.btn-back-shop .icon {
+  font-size: 18px;
+  margin-right: 10px;
+  transition: transform 0.3s ease;
+}
+
+.btn-back-shop:hover {
+  background-color: var(--admin-primary); /* Blue on hover */
+  color: #ffffff;
+  border-color: var(--admin-primary);
+  box-shadow: 0 4px 15px rgba(0, 158, 247, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-back-shop:hover .icon {
+  transform: translateX(-3px);
+}
+
+/* =========================================
+   MAIN CONTENT AREA
+   ========================================= */
+.admin-content {
+  flex: 1;
+  padding: 30px;
+  overflow-y: auto;
+}
+
+.admin-header-title {
+  margin-bottom: 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.admin-header-title h2 {
+  font-size: 26px;
+  color: var(--text-dark);
+  margin: 0;
+  font-weight: 700;
+}
+
+/* =========================================
+   VIEW 1: CATEGORY GRID (Cards)
+   ========================================= */
+.admin-grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 30px;
+    padding: 10px;
+}
+
+.admin-cat-card {
+    background: #ffffff;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-cat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0, 158, 247, 0.15);
+    border-color: var(--admin-primary);
+}
+
+.admin-card-img-wrapper {
+    height: 180px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.admin-card-img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.1));
+    transition: transform 0.3s ease;
+}
+
+.admin-cat-card:hover .admin-card-img {
+    transform: scale(1.1);
+}
+
+.admin-card-content {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border-top: 1px solid #f0f0f0;
+}
+
+.admin-card-content h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+.admin-arrow {
+    font-size: 1.2rem;
+    color: var(--admin-primary);
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.admin-cat-card:hover .admin-arrow {
+    opacity: 1;
+    transform: translateX(5px);
+}
+
+/* =========================================
+   VIEW 2: PRODUCTS TABLE
+   ========================================= */
+.admin-card {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* Header Styles */
+.admin-table th {
+  text-align: left;
+  padding: 16px;
+  font-size: 14px;
+  text-transform: uppercase;
+  color: #ffffff;
+  font-weight: 600;
+  background-color: #2c3e50; 
+  border-bottom: 2px solid #1a252f;
+  white-space: nowrap;
+}
+
+/* Cell Styles */
+.admin-table td {
+  padding: 14px 16px;
+  vertical-align: middle;
+  border-bottom: 1px solid #dfe2e8;
+  border-right: 1px solid #f0f0f0;
+  color: var(--text-dark);
+  font-size: 14px;
+}
+
+/* Zebra Striping */
+.admin-table tbody tr:nth-child(even) {
+  background-color: #f9fafc;
+}
+
+/* Hover Effect */
+.admin-table tbody tr:hover {
+  background-color: #f1f4f9;
+}
+
+/* Highlight Row when Editing */
+.admin-table tbody tr.editing-row {
+  background-color: #fff8dd !important; /* Light Yellow */
+  border-left: 3px solid var(--admin-warning);
+}
+
+.product-cell span {
+  font-weight: 600;
+  color: #000;
+}
+
+/* Inputs in Edit Mode */
+.input-edit {
+    width: 100px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+/* =========================================
+   BUTTONS
+   ========================================= */
+/* Create / Add Button */
+.btn-create {
+  background-color: var(--admin-primary);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 158, 247, 0.3);
+  transition: all 0.2s;
+}
+.btn-create:hover { background-color: #0086d6; transform: translateY(-1px); }
+
+/* Back Button */
+.btn-back {
+    background: transparent;
+    border: 1px solid var(--admin-primary);
+    color: var(--admin-primary);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 15px;
+    transition: 0.2s;
+}
+.btn-back:hover { background: var(--admin-primary); color: white; }
+
+/* Table Action Buttons */
+.btn-action {
+  border: 1px solid transparent;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 6px 10px;
+  font-size: 16px;
+  margin-right: 5px;
+  transition: all 0.2s;
+}
+.btn-action:hover { transform: translateY(-2px); box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+
+/* Specific Button Colors */
+.btn-edit { color: var(--admin-warning); border-color: #ffeeb3; background-color: #fff8dd; }
+.btn-save { color: var(--admin-success); border-color: #c1f7d8; background-color: #e8fff3; }
+.btn-delete { color: var(--admin-danger); border-color: #ffd6e0; background-color: #fff5f8; }
+.btn-cancel { color: var(--text-gray); border-color: #e4e6ef; background-color: #f5f8fa; }
+
+/* =========================================
+   MODAL (POPUP) STYLES
+   ========================================= */
+.admin-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(3px);
+}
+
+.admin-modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 450px;
+    max-width: 90%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s ease-out;
+}
+
+.modal-title {
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 20px;
+    color: var(--text-dark);
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 600; color: var(--text-gray); }
+
+.form-input, .form-select { 
+    width: 100%; 
+    padding: 10px; 
+    border: 1px solid #dfe2e8; 
+    border-radius: 6px; 
+    font-size: 14px; 
+    box-sizing: border-box; 
+}
+.form-input:focus, .form-select:focus { border-color: var(--admin-primary); outline: none; }
+
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 25px; }
+.btn-cancel-modal { background: #f1f1f4; color: #7e8299; border: none; padding: 10px 20px; border-radius: 6px; cursor: pointer; font-weight: 600;}
+.btn-cancel-modal:hover { background: #e4e6ef; }
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* =========================================
+   ORDER STATUS BADGES
+   ========================================= */
+.badge-status {
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    display: inline-block;
+    min-width: 90px;
+    text-align: center;
+}
+
+.status-pending {
+    background-color: #fff8dd;
+    color: #ffc700; /* Yellow */
+    border: 1px solid #ffeeb3;
+}
+
+.status-shipped {
+    background-color: #f1faff;
+    color: #009ef7; /* Blue */
+    border: 1px solid #bce5ff;
+}
+
+.status-delivered {
+    background-color: #e8fff3;
+    color: #50cd89; /* Green */
+    border: 1px solid #c1f7d8;
+}
+
+.status-cancelled {
+    background-color: #fff5f8;
+    color: #f1416c; /* Red */
+    border: 1px solid #ffd6e0;
+}
+
+/* Items list inside Modal */
+.order-items-list {
+    margin-top: 15px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 15px;
+    background: #f9f9f9;
+}
+
+.order-item-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+}
+.order-item-row:last-child { border-bottom: none; }
+
+.order-total {
+    margin-top: 15px;
+    text-align: right;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-dark);
+}

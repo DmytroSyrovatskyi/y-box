@@ -1,0 +1,93 @@
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: white;
+}
+.container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.product-page {
+  display: flex;
+  gap: 40px;
+}
+.product-gallery {
+  flex: 1;
+}
+.main-image {
+  width: 100%;
+  border-radius: 10px;
+transition: opacity 0.5s ease-in-out; /* для плавной смены */
+}
+.thumbnails {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+.thumbnails img {
+  width: 50px;
+  height: 50px;
+  border: 2px solid #444;
+  border-radius: 5px;
+  cursor: pointer; /* добавляем возможность клика */
+  transition: border 0.3s;
+
+.thumbnails img:hover {
+  border-color: #00c853; /* 👈 эффект при наведении */
+}
+
+}
+.product-info {
+  flex: 1;
+}
+.product-title {
+  font-size: 28px;
+  margin: 0;
+}
+.product-meta {
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 15px;
+}
+.product-attributes p {
+  margin: 5px 0;
+}
+.product-purchase {
+  margin: 20px 0;
+}
+.price {
+  font-size: 26px;
+  color: #00c853;
+  margin-bottom: 10px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.availability {
+  font-size: 14px;
+  margin-top: 20px;
+}
+.available {
+  color: #00e676;
+}
+.specifications {
+  margin-top: 60px;
+}
+.specifications h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.specifications table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.specifications td {
+  padding: 10px;
+  border: 1px solid #333;
+}

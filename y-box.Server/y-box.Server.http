@@ -1,0 +1,6 @@
+@y_box.Server_HostAddress = http://localhost:59446
+
+GET {{y_box.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

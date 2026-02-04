@@ -1,0 +1,152 @@
+/* --- Global settings for Home --- */
+.home-wrapper {
+    width: 100%;             /* Take full width */
+    max-width: 1400px;       /* Limit width on large screens */
+    margin: 0 auto;          /* Center content */
+    padding: 40px 20px;
+    min-height: 80vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #333;
+    box-sizing: border-box;  /* Important for padding */
+}
+
+/* --- Hero Section (Header) --- */
+.hero-section {
+    text-align: center;
+    margin-bottom: 50px;
+    padding: 0 10px;
+    animation: fadeInDown 0.8s ease-out;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Dynamic font size */
+    font-weight: 800;
+    margin-bottom: 15px;
+    
+    background: linear-gradient(135deg, #1e293b 0%, #3b82f6 100%);
+    -webkit-background-clip: text; /* For Chrome/Safari */
+    background-clip: text;         /* Standard property */
+    -webkit-text-fill-color: transparent;
+    color: #1e293b;                /* Fallback color */
+    letter-spacing: -1px;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: #64748b;
+    margin-top: 0;
+}
+
+/* --- Categories Grid --- */
+.categories-grid {
+    display: grid;
+    /* Default (Mobile): 1 column */
+    grid-template-columns: 1fr; 
+    gap: 30px;
+    padding: 10px;
+}
+
+/* --- Tablet (min-width: 600px) --- */
+@media (min-width: 600px) {
+    .categories-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columns for tablets */
+    }
+}
+
+/* --- Desktop (min-width: 1024px) --- */
+@media (min-width: 1024px) {
+    .categories-grid {
+        /* UPDATED: Changed from 3 to 4 to fit RAM card in the same row */
+        grid-template-columns: repeat(4, 1fr); 
+        gap: 30px; /* Gap between cards */
+    }
+}
+
+/* --- Card Style --- */
+.category-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    border: 1px solid rgba(0,0,0,0.04);
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Cards will be equal height */
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+}
+
+/* --- Image Area --- */
+.card-image-wrapper {
+    height: 250px; /* Fixed height for image area */
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #f8fafc 0%, #e2e8f0 100%);
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain; /* Ensure image fits perfectly */
+    transition: transform 0.5s ease;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.1));
+}
+
+.category-card:hover .card-img {
+    transform: scale(1.1);
+}
+
+/* --- Card Content (Text) --- */
+.card-content {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    flex-grow: 1; /* Pushes content to fill height */
+}
+
+.card-content h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #1e293b;
+}
+
+/* --- Action Arrow --- */
+.btn-arrow {
+    font-size: 1.5rem;
+    color: #3b82f6;
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.category-card:hover .btn-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* --- Animations --- */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

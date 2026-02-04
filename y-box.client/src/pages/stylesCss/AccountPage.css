@@ -1,0 +1,622 @@
+/* --- AccountPage.css (Fully Updated) --- */
+
+/* --- Main Layout --- */
+.account-container {
+    display: flex;
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 0 20px;
+    gap: 40px;
+    min-height: 80vh;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+}
+
+/* --- Sidebar --- */
+.account-sidebar {
+    width: 280px;
+    flex-shrink: 0;
+    background: #fff;
+    border-right: 1px solid #eee;
+    padding-right: 20px;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.avatar-placeholder {
+    width: 50px;
+    height: 50px;
+    background-color: #3b82f6;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.account-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.account-nav li {
+    padding: 12px 16px;
+    margin-bottom: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+}
+
+.account-nav li:hover {
+    background-color: #f1f5f9;
+    color: #1e293b;
+}
+
+.account-nav li.active {
+    background-color: #eff6ff;
+    color: #3b82f6;
+    font-weight: 600;
+}
+
+/* --- Content Area --- */
+.account-content {
+    flex-grow: 1;
+}
+
+.content-wrapper {
+    max-width: 900px;
+}
+
+h1 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #1e293b;
+}
+
+/* --- Header Split (Used in Address Tab) --- */
+.content-header-split {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+/* --- ORDER CARD STYLES --- */
+.order-item-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    transition: box-shadow 0.2s;
+}
+
+.order-item-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.order-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.order-id {
+    font-weight: 700;
+    color: #1e293b;
+}
+
+.order-date {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+.order-divider {
+    height: 1px;
+    background-color: #f1f5f9;
+    margin-bottom: 15px;
+}
+
+.order-body {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.order-col {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.order-col .label {
+    font-size: 0.85rem;
+    color: #64748b;
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.total-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #3b82f6;
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-block;
+}
+
+.status-completed {
+    background-color: #dcfce7;
+    color: #166534;
+}
+
+.status-default {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+/* --- Expanded Order Items List --- */
+.order-items-list {
+    background-color: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 10px;
+    margin-bottom: 15px;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.items-list-title {
+    margin: 0 0 10px 0;
+    font-size: 0.9rem;
+    color: #64748b;
+    text-transform: uppercase;
+}
+
+/* Product Row inside Order */
+.order-product-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.order-product-row:last-child {
+    border-bottom: none;
+}
+
+.prod-img-mini {
+    width: 40px;
+    height: 40px;
+    margin-right: 15px;
+    flex-shrink: 0;
+}
+
+.prod-img-mini img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 1px solid #eee;
+    border-radius: 4px;
+    background: #fff;
+}
+
+.prod-name {
+    flex: 1;
+    font-weight: 500;
+    margin-right: 10px;
+}
+
+.prod-qty {
+    margin: 0 15px;
+    color: #3b82f6;
+    font-weight: 700;
+    background: #eff6ff;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+.prod-price {
+    font-weight: 700;
+    min-width: 80px;
+    text-align: right;
+}
+
+/* Footer Action */
+.order-footer {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* --- FORMS & GENERAL UI --- */
+.form-container {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 30px;
+    margin-bottom: 30px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group-row {
+    display: flex;
+    gap: 20px;
+}
+
+.form-group-row .form-group {
+    flex: 1;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #334155;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    font-size: 1rem;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.form-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+/* --- Buttons --- */
+.btn {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+.btn-primary {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #2563eb;
+}
+
+.btn-secondary {
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    color: #475569;
+}
+
+.btn-secondary:hover {
+    background-color: #f8fafc;
+}
+
+.btn-light {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.btn-light:hover {
+    background-color: #e2e8f0;
+}
+
+.btn-danger {
+    background-color: #ef4444;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #dc2626;
+}
+
+.btn-details {
+    padding: 8px 16px;
+    background-color: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    color: #3b82f6;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-details:hover {
+    background-color: #eff6ff;
+    border-color: #bfdbfe;
+}
+
+.btn-link {
+    background: none;
+    border: none;
+    color: #3b82f6;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+}
+
+.btn-link.danger {
+    color: #ef4444;
+}
+
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+/* --- Settings & Address Cards --- */
+.settings-card, .address-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.settings-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.settings-card-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.address-card h4 {
+    margin: 0 0 10px 0;
+    color: #1e293b;
+}
+
+.address-card p {
+    margin: 5px 0;
+    color: #64748b;
+}
+
+.card-actions {
+    margin-top: 15px;
+    display: flex;
+    gap: 15px;
+}
+
+/* Danger Zone */
+.danger-zone-title {
+    color: #ef4444;
+    margin-top: 40px;
+}
+
+.danger-card {
+    background-color: #fef2f2;
+    border: 1px solid #fee2e2;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- RETURNS SECTION STYLES --- */
+.section-desc {
+    color: #64748b;
+    margin-bottom: 20px;
+}
+
+.returnable-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.return-item-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    padding: 15px 20px;
+    border-radius: 8px;
+    transition: border-color 0.2s;
+}
+
+.return-item-card:hover {
+    border-color: #cbd5e1;
+}
+
+.return-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.item-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.item-meta {
+    font-size: 0.85rem;
+    color: #94a3b8;
+    margin-top: 4px;
+}
+
+.policy-note {
+    margin-top: 30px;
+    padding: 15px;
+    background: #f0f9ff;
+    border-radius: 8px;
+    color: #0c4a6e;
+    font-size: 0.9rem;
+}
+
+.return-form-container {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.return-form-container h3 {
+    margin-top: 10px;
+    margin-bottom: 25px;
+}
+
+textarea.form-control {
+    resize: vertical;
+}
+
+/* --- Radio Buttons Group (Fixed Alignment) --- */
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    font-weight: 400;
+    cursor: pointer;
+    margin-bottom: 0;
+    width: fit-content;
+    color: #334155;
+}
+
+.radio-group input[type="radio"] {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+    accent-color: #3b82f6;
+    cursor: pointer;
+    flex-shrink: 0;
+    border: 1px solid #cbd5e1;
+}
+
+.radio-group label:hover {
+    color: #3b82f6;
+}
+
+/* --- Animations --- */
+.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.icon-success-animate {
+    width: 80px;
+    height: 80px;
+    background: #dcfce7;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #16a34a;
+    font-size: 40px;
+    animation: popIn 0.5s;
+}
+
+@keyframes popIn {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+}
+
+/* --- Loaders --- */
+.loader-container {
+    text-align: center;
+    padding: 50px;
+}
+
+.loader {
+    border: 5px solid #f3f3f3;
+    border-top: 5px solid #3b82f6;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.empty-state {
+    text-align: center;
+    padding: 50px;
+    background: #f8fafc;
+    border-radius: 12px;
+    color: #64748b;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 900px) {
+    .account-container {
+        flex-direction: column;
+    }
+    .account-sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        padding-right: 0;
+        padding-bottom: 20px;
+    }
+    .order-body {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .settings-card, .danger-card, .return-item-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+}
